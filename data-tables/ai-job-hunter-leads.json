@@ -1,0 +1,101 @@
+{
+  "name": "AI Job Hunter Leads",
+  "columns": [
+    {
+      "name": "companyName",
+      "type": "string"
+    },
+    {
+      "name": "websiteUrl",
+      "type": "string"
+    },
+    {
+      "name": "domain",
+      "type": "string"
+    },
+    {
+      "name": "source",
+      "type": "string"
+    },
+    {
+      "name": "tag",
+      "type": "string"
+    },
+    {
+      "name": "sector",
+      "type": "string"
+    },
+    {
+      "name": "contactName",
+      "type": "string"
+    },
+    {
+      "name": "contactEmail",
+      "type": "string"
+    },
+    {
+      "name": "emailSourceUrl",
+      "type": "string"
+    },
+    {
+      "name": "emailVerified",
+      "type": "boolean"
+    },
+    {
+      "name": "jobOfferTitle",
+      "type": "string"
+    },
+    {
+      "name": "jobOfferUrl",
+      "type": "string"
+    },
+    {
+      "name": "approachReasons",
+      "type": "string"
+    },
+    {
+      "name": "companyFacts",
+      "type": "string"
+    },
+    {
+      "name": "contactFacts",
+      "type": "string"
+    },
+    {
+      "name": "quality",
+      "type": "string"
+    },
+    {
+      "name": "qualityReason",
+      "type": "string"
+    },
+    {
+      "name": "status",
+      "type": "string"
+    },
+    {
+      "name": "statusReason",
+      "type": "string"
+    },
+    {
+      "name": "sentAt",
+      "type": "date"
+    },
+    {
+      "name": "language",
+      "type": "string"
+    },
+    {
+      "name": "emailSubject",
+      "type": "string"
+    },
+    {
+      "name": "emailBody",
+      "type": "string"
+    },
+    {
+      "name": "approvalThreadId",
+      "type": "string"
+    }
+  ]
+}

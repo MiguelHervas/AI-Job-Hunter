@@ -65,7 +65,6 @@
       "name": "Use Research Model",
       "credentials": {
         "openAiApi": {
-          "id": "qdy8elWcoTeI8f9n",
           "name": "OpenAI account"
         }
       }
@@ -114,7 +113,6 @@
       "name": "Explain Research"
     }
   ],
-  "pinData": {},
   "connections": {
     "Research Lead": {
       "main": [
@@ -161,20 +159,11 @@
       ]
     }
   },
-  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "timeSavedMode": "fixed",
     "callerPolicy": "workflowsFromSameOwner",
-    "availableInMCP": false
-  },
-  "versionId": "076d0e9a-d354-4813-a8c4-cbb5e7accf40",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "7309fc11f41039fe82326d2200bc156721679faad636d5c3bfdc12d5fa9b3b33"
-  },
-  "nodeGroups": [],
-  "id": "RsTasFdWhPqHVsdR",
-  "tags": []
+    "availableInMCP": true
+  }
 }

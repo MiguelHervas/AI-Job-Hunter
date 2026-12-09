@@ -73,7 +73,6 @@
       "name": "Use Rating Model",
       "credentials": {
         "openAiApi": {
-          "id": "qdy8elWcoTeI8f9n",
           "name": "OpenAI account"
         }
       }
@@ -109,7 +108,6 @@
       "name": "Explain Rating"
     }
   ],
-  "pinData": {},
   "connections": {
     "Receive Leads": {
       "main": [
@@ -156,20 +154,11 @@
       ]
     }
   },
-  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "timeSavedMode": "fixed",
     "callerPolicy": "workflowsFromSameOwner",
-    "availableInMCP": false
-  },
-  "versionId": "43913ed7-23ec-4969-b99f-514c6bc0d1dc",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "7309fc11f41039fe82326d2200bc156721679faad636d5c3bfdc12d5fa9b3b33"
-  },
-  "nodeGroups": [],
-  "id": "TDOI5sLrSKdOhkaW",
-  "tags": []
+    "availableInMCP": true
+  }
 }

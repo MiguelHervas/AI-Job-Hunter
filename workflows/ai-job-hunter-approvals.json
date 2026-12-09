@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "jsCode": "// Your own address: only replies sent from it count as decisions\nconst MY_ADDRESS = 'your.address@example.com';\n\n// Words that count as an answer (only the first word of the reply is read)\nconst yesWords = ['yes', 'si', 'ok', 'vale'];\nconst noWords = ['no'];\n\nconst results = [];\n\nfor (const item of $input.all()) {\n  const message = item.json;\n\n  // Only your own replies count\n  const from = String(message.From || '').toLowerCase();\n  if (!from.includes(MY_ADDRESS)) continue;\n\n  // The first word you typed: lower case, accents and punctuation removed (\"Sí.\" becomes \"si\")\n  const firstWord = String(message.snippet || '')\n    .trim()\n    .split(/\\s+/)[0]\n    .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')\n    .toLowerCase()\n    .replace(/[^a-z]/g, '');\n\n  let decision = '';\n  if (yesWords.includes(firstWord)) decision = 'approved';\n  if (noWords.includes(firstWord)) decision = 'rejected';\n\n  // Anything else is ignored. The preview itself starts with \"Reply\", so it never counts.\n  if (decision === '') continue;\n\n  results.push({ json: { threadId: message.threadId, decision: decision } });\n}\n\nreturn results;"
+        "jsCode": "// Your own address: only replies sent from it count as decisions\nconst MY_ADDRESS = 'YOUR_EMAIL_ADDRESS';\n\n// Words that count as an answer (only the first word of the reply is read)\nconst yesWords = ['yes', 'si', 'ok', 'vale'];\nconst noWords = ['no'];\n\nconst results = [];\n\nfor (const item of $input.all()) {\n  const message = item.json;\n\n  // Only your own replies count\n  const from = String(message.From || '').toLowerCase();\n  if (!from.includes(MY_ADDRESS)) continue;\n\n  // The first word you typed: lower case, accents and punctuation removed (\"Sí.\" becomes \"si\")\n  const firstWord = String(message.snippet || '')\n    .trim()\n    .split(/\\s+/)[0]\n    .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')\n    .toLowerCase()\n    .replace(/[^a-z]/g, '');\n\n  let decision = '';\n  if (yesWords.includes(firstWord)) decision = 'approved';\n  if (noWords.includes(firstWord)) decision = 'rejected';\n\n  // Anything else is ignored. The preview itself starts with \"Reply\", so it never counts.\n  if (decision === '') continue;\n\n  results.push({ json: { threadId: message.threadId, decision: decision } });\n}\n\nreturn results;"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -27,7 +27,7 @@
         },
         "filters": {
           "includeSpamTrash": false,
-          "q": "subject:\"APPROVAL NEEDED\" from:your.address@example.com"
+          "q": "subject:\"APPROVAL NEEDED\" from:YOUR_EMAIL_ADDRESS"
         }
       },
       "type": "n8n-nodes-base.gmailTrigger",
@@ -40,7 +40,6 @@
       "name": "Watch Approval Replies",
       "credentials": {
         "gmailOAuth2": {
-          "id": "rAIetPAij5dLLs5q",
           "name": "Gmail account"
         }
       }
@@ -50,12 +49,10 @@
         "operation": "update",
         "dataTableId": {
           "__rl": true,
-          "value": "LczFRLIS4rxozb6s",
+          "value": "",
           "mode": "list",
-          "cachedResultName": "AI Job Hunter Leads",
-          "cachedResultUrl": "/projects/ZiRZk4hHlqiD6MtC/datatables/LczFRLIS4rxozb6s"
+          "cachedResultName": "AI Job Hunter Leads"
         },
-        "matchType": "allConditions",
         "filters": {
           "conditions": [
             {
@@ -330,25 +327,8 @@
       ],
       "id": "68daa88f-b5a4-48bb-85be-43fa79d49b7b",
       "name": "Save Decision"
-    },
-    {
-      "parameters": {
-        "content": "## Approvals\nReads my replies to the preview emails and approves or rejects the lead.\n\n- Reply \"yes\" (or \"sí\", \"ok\", \"vale\") to approve, \"no\" to reject. Only the first word counts.\n- Only replies from my own address count, only inside the thread the preview started, and only for a lead still waiting for approval.\n- Set your address in Read Decision and in the search of Watch Approval Replies.\n- Must be published, so it can check the inbox every five minutes.",
-        "height": 224,
-        "width": 720,
-        "color": 5
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        -80,
-        -352
-      ],
-      "id": "6b07c164-abfb-4a3a-b5e6-8dff6e264b14",
-      "name": "Explain Approvals"
     }
   ],
-  "pinData": {},
   "connections": {
     "Read Decision": {
       "main": [
@@ -373,20 +353,11 @@
       ]
     }
   },
-  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "timeSavedMode": "fixed",
     "callerPolicy": "workflowsFromSameOwner",
-    "availableInMCP": false
-  },
-  "versionId": "c93e76be-01f5-4297-9ba9-daee7d5384e2",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "7309fc11f41039fe82326d2200bc156721679faad636d5c3bfdc12d5fa9b3b33"
-  },
-  "nodeGroups": [],
-  "id": "eTweUCuXbTABvWza",
-  "tags": []
+    "availableInMCP": true
+  }
 }

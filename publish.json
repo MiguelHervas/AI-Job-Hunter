@@ -1,0 +1,8 @@
+{
+  "kind": "n8n",
+  "roots": [
+    "AI Job Hunter - Discovery",
+    "AI Job Hunter - Outreach",
+    "AI Job Hunter - Approvals"
+  ]
+}

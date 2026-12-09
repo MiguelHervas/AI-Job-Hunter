@@ -1,0 +1,57 @@
+{
+  "name": "AI job Hunter Settings",
+  "columns": [
+    {
+      "name": "tag",
+      "type": "string"
+    },
+    {
+      "name": "runIt",
+      "type": "boolean"
+    },
+    {
+      "name": "automaticEmail",
+      "type": "boolean"
+    },
+    {
+      "name": "discoveryPrompt",
+      "type": "string"
+    },
+    {
+      "name": "dailyQuota",
+      "type": "number"
+    },
+    {
+      "name": "includeMedium",
+      "type": "boolean"
+    },
+    {
+      "name": "sectors",
+      "type": "string"
+    },
+    {
+      "name": "regions",
+      "type": "string"
+    },
+    {
+      "name": "cvUrlSpanish",
+      "type": "string"
+    },
+    {
+      "name": "cvUrlEnglish",
+      "type": "string"
+    },
+    {
+      "name": "explanationEnglish",
+      "type": "string"
+    },
+    {
+      "name": "explanationSpanish",
+      "type": "string"
+    },
+    {
+      "name": "jobGoal",
+      "type": "string"
+    }
+  ]
+}

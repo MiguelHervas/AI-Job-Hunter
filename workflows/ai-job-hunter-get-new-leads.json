@@ -73,7 +73,6 @@
       "name": "Use Search Model",
       "credentials": {
         "openAiApi": {
-          "id": "qdy8elWcoTeI8f9n",
           "name": "OpenAI account"
         }
       }
@@ -152,7 +151,6 @@
       "name": "Explain Lead Search"
     }
   ],
-  "pinData": {},
   "connections": {
     "Receive Settings": {
       "main": [
@@ -210,20 +208,11 @@
       ]
     }
   },
-  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "timeSavedMode": "fixed",
     "callerPolicy": "workflowsFromSameOwner",
-    "availableInMCP": false
-  },
-  "versionId": "8f07efe4-2ede-496e-ab06-811d1a84a71a",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "7309fc11f41039fe82326d2200bc156721679faad636d5c3bfdc12d5fa9b3b33"
-  },
-  "nodeGroups": [],
-  "id": "idedroJbtBciAEXU",
-  "tags": []
+    "availableInMCP": true
+  }
 }

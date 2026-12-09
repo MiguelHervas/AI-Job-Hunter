@@ -1,5 +1,5 @@
 {
-  "name": "AI Job Hunter - Deterministic Filter",
+  "name": "AI Job Hunter -  Deterministic Filter",
   "nodes": [
     {
       "parameters": {
@@ -44,7 +44,6 @@
       "name": "Explain Filter Rules"
     }
   ],
-  "pinData": {},
   "connections": {
     "Receive Leads": {
       "main": [
@@ -58,19 +57,11 @@
       ]
     }
   },
-  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "timeSavedMode": "fixed",
     "callerPolicy": "workflowsFromSameOwner",
-    "availableInMCP": false
-  },
-  "versionId": "629682cb-d615-4a90-b8fe-bd25abe9a392",
-  "meta": {
-    "instanceId": "7309fc11f41039fe82326d2200bc156721679faad636d5c3bfdc12d5fa9b3b33"
-  },
-  "nodeGroups": [],
-  "id": "2G0xcXzMFqCO5N9F",
-  "tags": []
+    "availableInMCP": true
+  }
 }

@@ -37,15 +37,16 @@ flowchart LR
 
 | File | Workflow | What it does |
 |---|---|---|
-| `01-discovery.json` | Discovery | Finds, filters, deduplicates, stores and rates leads. |
-| `02-get-new-leads.json` | Get New Leads | Asks a search model for new companies. |
-| `03-deterministic-filter.json` | Deterministic Filter | Rules in code: website, company domain, language, usable address. |
-| `04-rate-leads.json` | Rate Leads | Rates each lead and validates the rating. |
-| `05-outreach.json` | Outreach | Daily run: picks leads within the quota, researches, writes, previews and sends. |
-| `06-researcher.json` | Researcher | Collects facts about one company, with sources. |
-| `07-verify-address.json` | Verify Address | Downloads the cited page and checks the address is on it. |
-| `08-writer.json` | Writer | Writes and checks the email. |
-| `09-approvals.json` | Approvals | Reads my "yes" / "no" replies and updates the lead. |
+| `workflows/ai-job-hunter-discovery.json` | Discovery | Finds, filters, deduplicates, stores and rates leads. |
+| `workflows/ai-job-hunter-get-new-leads.json` | Get New Leads | Asks a search model for new companies. |
+| `workflows/ai-job-hunter-deterministic-filter.json` | Deterministic Filter | Rules in code: website, company domain, language, usable address. |
+| `workflows/ai-job-hunter-rate-leads.json` | Rate Leads | Rates each lead and validates the rating. |
+| `workflows/ai-job-hunter-outreach.json` | Outreach | Daily run: picks leads within the quota, researches, writes, previews and sends. |
+| `workflows/ai-job-hunter-researcher.json` | Researcher | Collects facts about one company, with sources. |
+| `workflows/ai-job-hunter-verify-address.json` | Verify Address | Downloads the cited page and checks the address is on it. |
+| `workflows/ai-job-hunter-writer.json` | Writer | Writes and checks the email. |
+| `workflows/ai-job-hunter-approvals.json` | Approvals | Reads my "yes" / "no" replies and updates the lead. |
+| `workflows/utility-notify-error.json` | Utility - Notify Error | Error workflow: emails me when any workflow above fails. |
 
 ## How a lead moves
 
@@ -83,23 +84,24 @@ stateDiagram-v2
 
 ## Setup
 
-You need a self-hosted or cloud n8n with Data Tables, an OpenAI credential and a Gmail credential.
+You need a self-hosted or cloud n8n with Data Tables, an OpenAI credential (`openAiApi`) and a Gmail credential (`gmailOAuth2`).
 
-1. **Create five Data Tables** and import the example files from `tables/`:
+1. **Create five Data Tables** (column definitions in `data-tables/`) and import the example files from `tables/`:
    - **Settings**: `settings.example.csv`. One row per kind of search ("tag").
    - **Leads**: `leads.template.csv` has the columns. It starts empty.
    - **Experience**: `experience.example.csv`. Replace it with your own experience. The writer may only say what is in this table.
    - **English Writing Samples** and **Spanish Writing Samples**: a few paragraphs you wrote yourself, so the emails sound like you.
-2. **Import the nine workflows** from `workflows/`.
+2. **Import the ten workflows** from `workflows/`.
 3. **Reconnect everything.** After import, open each workflow and:
    - select your OpenAI and Gmail credentials,
    - select your tables in every Data Table node,
    - select the right sub-workflow in every Execute Workflow node (identifiers change on import),
-   - set an error workflow and the timezone in the workflow settings.
-4. **Set your address** (replace `your.address@example.com`) in three places:
+   - set **Utility - Notify Error** as the error workflow of the others, and set the timezone in the workflow settings.
+4. **Set your address** (replace `YOUR_EMAIL_ADDRESS`) in four places:
    - Outreach → **Prepare Emails** (`MY_ADDRESS`)
    - Approvals → **Read Decision** (`MY_ADDRESS`)
    - Approvals → **Watch Approval Replies** (search query)
+   - Utility - Notify Error → **Send Failure Email** → Send To
 5. **Fill in Settings**: your discovery prompt (with `{sector}` and `{region}`), your sector and region lists, links to your CV in each language, your goal, and the optional explanation text added to every email.
 6. **Publish Approvals**, so it can read your replies.
 7. **Test**: run Discovery, then Outreach, with `TEST_MODE = true` and `automaticEmail` set to `false`. Approve a few previews and run Outreach again.

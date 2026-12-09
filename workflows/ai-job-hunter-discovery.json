@@ -17,10 +17,9 @@
         "operation": "get",
         "dataTableId": {
           "__rl": true,
-          "value": "JgmEAX3L7Vytj9OR",
+          "value": "",
           "mode": "list",
-          "cachedResultName": "AI job Hunter Settings",
-          "cachedResultUrl": "/projects/ZiRZk4hHlqiD6MtC/datatables/JgmEAX3L7Vytj9OR"
+          "cachedResultName": "AI job Hunter Settings"
         },
         "returnAll": true
       },
@@ -37,9 +36,8 @@
       "parameters": {
         "workflowId": {
           "__rl": true,
-          "value": "idedroJbtBciAEXU",
+          "value": "",
           "mode": "list",
-          "cachedResultUrl": "/workflow/idedroJbtBciAEXU",
           "cachedResultName": "AI Job Hunter - Get New Leads"
         },
         "workflowInputs": {
@@ -126,10 +124,9 @@
       "parameters": {
         "workflowId": {
           "__rl": true,
-          "value": "2G0xcXzMFqCO5N9F",
+          "value": "",
           "mode": "list",
-          "cachedResultUrl": "/workflow/2G0xcXzMFqCO5N9F",
-          "cachedResultName": "AI Job Hunter - Deterministic Filter"
+          "cachedResultName": "AI Job Hunter -  Deterministic Filter"
         },
         "workflowInputs": {
           "mappingMode": "defineBelow",
@@ -178,9 +175,8 @@
       "parameters": {
         "workflowId": {
           "__rl": true,
-          "value": "TDOI5sLrSKdOhkaW",
+          "value": "",
           "mode": "list",
-          "cachedResultUrl": "/workflow/TDOI5sLrSKdOhkaW",
           "cachedResultName": "AI Job Hunter - Rate Leads"
         },
         "workflowInputs": {
@@ -209,10 +205,9 @@
         "operation": "get",
         "dataTableId": {
           "__rl": true,
-          "value": "LczFRLIS4rxozb6s",
+          "value": "",
           "mode": "list",
-          "cachedResultName": "AI Job Hunter Leads",
-          "cachedResultUrl": "/projects/ZiRZk4hHlqiD6MtC/datatables/LczFRLIS4rxozb6s"
+          "cachedResultName": "AI Job Hunter Leads"
         },
         "returnAll": true
       },
@@ -299,10 +294,9 @@
       "parameters": {
         "dataTableId": {
           "__rl": true,
-          "value": "LczFRLIS4rxozb6s",
+          "value": "",
           "mode": "list",
-          "cachedResultName": "AI Job Hunter Leads",
-          "cachedResultUrl": "/projects/ZiRZk4hHlqiD6MtC/datatables/LczFRLIS4rxozb6s"
+          "cachedResultName": "AI Job Hunter Leads"
         },
         "columns": {
           "mappingMode": "autoMapInputData",
@@ -541,10 +535,9 @@
         "operation": "update",
         "dataTableId": {
           "__rl": true,
-          "value": "LczFRLIS4rxozb6s",
+          "value": "",
           "mode": "list",
-          "cachedResultName": "AI Job Hunter Leads",
-          "cachedResultUrl": "/projects/ZiRZk4hHlqiD6MtC/datatables/LczFRLIS4rxozb6s"
+          "cachedResultName": "AI Job Hunter Leads"
         },
         "filters": {
           "conditions": [
@@ -817,10 +810,9 @@
         "operation": "get",
         "dataTableId": {
           "__rl": true,
-          "value": "LczFRLIS4rxozb6s",
+          "value": "",
           "mode": "list",
-          "cachedResultName": "AI Job Hunter Leads",
-          "cachedResultUrl": "/projects/ZiRZk4hHlqiD6MtC/datatables/LczFRLIS4rxozb6s"
+          "cachedResultName": "AI Job Hunter Leads"
         },
         "filters": {
           "conditions": [
@@ -885,9 +877,32 @@
       ],
       "id": "2d6d3899-7e33-4c8d-8f8b-8f01483c3132",
       "name": "Keep Branch Order"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1,
+                4
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        144
+      ],
+      "id": "63acc9bf-de34-43a5-bcea-647f6d19c993",
+      "name": "Schedule Trigger"
     }
   ],
-  "pinData": {},
   "connections": {
     "Start Manually": {
       "main": [
@@ -1060,21 +1075,34 @@
           }
         ]
       ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Settings",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Known Leads",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Unrated Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "timeSavedMode": "fixed",
     "callerPolicy": "workflowsFromSameOwner",
-    "availableInMCP": false
-  },
-  "versionId": "338d59ca-298c-466a-a5c6-14e37739ce8c",
-  "meta": {
-    "instanceId": "7309fc11f41039fe82326d2200bc156721679faad636d5c3bfdc12d5fa9b3b33"
-  },
-  "nodeGroups": [],
-  "id": "1k5QsYxO6jLuqms4",
-  "tags": []
+    "availableInMCP": true
+  }
 }

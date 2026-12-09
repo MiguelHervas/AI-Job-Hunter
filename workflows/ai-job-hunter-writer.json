@@ -19,10 +19,9 @@
         "operation": "get",
         "dataTableId": {
           "__rl": true,
-          "value": "RxT1kqgdx4NyAfCz",
+          "value": "",
           "mode": "list",
-          "cachedResultName": "AI Job Hunter Experience",
-          "cachedResultUrl": "/projects/ZiRZk4hHlqiD6MtC/datatables/RxT1kqgdx4NyAfCz"
+          "cachedResultName": "AI Job Hunter Experience"
         },
         "filters": {
           "conditions": []
@@ -44,10 +43,9 @@
         "operation": "get",
         "dataTableId": {
           "__rl": true,
-          "value": "JgmEAX3L7Vytj9OR",
+          "value": "",
           "mode": "list",
-          "cachedResultName": "AI job Hunter Settings",
-          "cachedResultUrl": "/projects/ZiRZk4hHlqiD6MtC/datatables/JgmEAX3L7Vytj9OR"
+          "cachedResultName": "AI job Hunter Settings"
         },
         "returnAll": true
       },
@@ -66,10 +64,9 @@
         "operation": "get",
         "dataTableId": {
           "__rl": true,
-          "value": "yywMPxGL5V2cXaVx",
+          "value": "",
           "mode": "list",
-          "cachedResultName": "Utilities English Writing Samples",
-          "cachedResultUrl": "/projects/ZiRZk4hHlqiD6MtC/datatables/yywMPxGL5V2cXaVx"
+          "cachedResultName": "Utilities English Writing Samples"
         },
         "returnAll": true
       },
@@ -88,10 +85,9 @@
         "operation": "get",
         "dataTableId": {
           "__rl": true,
-          "value": "BL0x4HCTomwRbBZ9",
+          "value": "",
           "mode": "list",
-          "cachedResultName": "Utilities Spanish Writing Samples",
-          "cachedResultUrl": "/projects/ZiRZk4hHlqiD6MtC/datatables/BL0x4HCTomwRbBZ9"
+          "cachedResultName": "Utilities Spanish Writing Samples"
         },
         "returnAll": true
       },
@@ -177,7 +173,6 @@
       "name": "Use Writing Model",
       "credentials": {
         "openAiApi": {
-          "id": "qdy8elWcoTeI8f9n",
           "name": "OpenAI account"
         }
       }
@@ -209,10 +204,9 @@
         -272
       ],
       "id": "ca325688-3623-4e1f-b619-e16a756db9a7",
-      "name": "Explain Writer"
+      "name": "Sticky Note"
     }
   ],
-  "pinData": {},
   "connections": {
     "Receive Leads": {
       "main": [
@@ -314,20 +308,11 @@
       ]
     }
   },
-  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "timeSavedMode": "fixed",
     "callerPolicy": "workflowsFromSameOwner",
-    "availableInMCP": false
-  },
-  "versionId": "c7807cac-ccf4-4ec8-bc20-b83615263ffe",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "7309fc11f41039fe82326d2200bc156721679faad636d5c3bfdc12d5fa9b3b33"
-  },
-  "nodeGroups": [],
-  "id": "NTuOSjOsP7aPta5E",
-  "tags": []
+    "availableInMCP": true
+  }
 }

@@ -16,9 +16,8 @@
       "parameters": {
         "workflowId": {
           "__rl": true,
-          "value": "RsTasFdWhPqHVsdR",
+          "value": "",
           "mode": "list",
-          "cachedResultUrl": "/workflow/RsTasFdWhPqHVsdR",
           "cachedResultName": "AI Job Hunter - Researcher"
         },
         "workflowInputs": {
@@ -45,10 +44,9 @@
         "operation": "get",
         "dataTableId": {
           "__rl": true,
-          "value": "JgmEAX3L7Vytj9OR",
+          "value": "",
           "mode": "list",
-          "cachedResultName": "AI job Hunter Settings",
-          "cachedResultUrl": "/projects/ZiRZk4hHlqiD6MtC/datatables/JgmEAX3L7Vytj9OR"
+          "cachedResultName": "AI job Hunter Settings"
         },
         "filters": {
           "conditions": [
@@ -74,10 +72,9 @@
         "operation": "get",
         "dataTableId": {
           "__rl": true,
-          "value": "LczFRLIS4rxozb6s",
+          "value": "",
           "mode": "list",
-          "cachedResultName": "AI Job Hunter Leads",
-          "cachedResultUrl": "/projects/ZiRZk4hHlqiD6MtC/datatables/LczFRLIS4rxozb6s"
+          "cachedResultName": "AI Job Hunter Leads"
         },
         "returnAll": true
       },
@@ -109,9 +106,8 @@
       "parameters": {
         "workflowId": {
           "__rl": true,
-          "value": "1vgAgu1tHDhsapP8",
+          "value": "",
           "mode": "list",
-          "cachedResultUrl": "/workflow/1vgAgu1tHDhsapP8",
           "cachedResultName": "AI Job Hunter - Verify Address"
         },
         "workflowInputs": {
@@ -138,10 +134,9 @@
         "operation": "get",
         "dataTableId": {
           "__rl": true,
-          "value": "LczFRLIS4rxozb6s",
+          "value": "",
           "mode": "list",
-          "cachedResultName": "AI Job Hunter Leads",
-          "cachedResultUrl": "/projects/ZiRZk4hHlqiD6MtC/datatables/LczFRLIS4rxozb6s"
+          "cachedResultName": "AI Job Hunter Leads"
         },
         "filters": {
           "conditions": [
@@ -203,10 +198,9 @@
         "operation": "update",
         "dataTableId": {
           "__rl": true,
-          "value": "LczFRLIS4rxozb6s",
+          "value": "",
           "mode": "list",
-          "cachedResultName": "AI Job Hunter Leads",
-          "cachedResultUrl": "/projects/ZiRZk4hHlqiD6MtC/datatables/LczFRLIS4rxozb6s"
+          "cachedResultName": "AI Job Hunter Leads"
         },
         "filters": {
           "conditions": [
@@ -480,9 +474,8 @@
       "parameters": {
         "workflowId": {
           "__rl": true,
-          "value": "NTuOSjOsP7aPta5E",
+          "value": "",
           "mode": "list",
-          "cachedResultUrl": "/workflow/NTuOSjOsP7aPta5E",
           "cachedResultName": "AI Job Hunter - Writer"
         },
         "workflowInputs": {
@@ -509,10 +502,9 @@
         "operation": "get",
         "dataTableId": {
           "__rl": true,
-          "value": "JgmEAX3L7Vytj9OR",
+          "value": "",
           "mode": "list",
-          "cachedResultName": "AI job Hunter Settings",
-          "cachedResultUrl": "/projects/ZiRZk4hHlqiD6MtC/datatables/JgmEAX3L7Vytj9OR"
+          "cachedResultName": "AI job Hunter Settings"
         },
         "returnAll": true
       },
@@ -528,7 +520,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// TEST MODE: emails meant for companies go to MY_ADDRESS instead.\n// Change TEST_MODE to false only after the end-to-end test is good.\nconst TEST_MODE = true;\n\n// Your own address: it receives the approval previews, and every email in test mode\nconst MY_ADDRESS = 'your.address@example.com';\n\nconst leads = $('Get Leads To Send').all().map(item => item.json);\nconst settingsRows = $('Get Settings For Sending').all().map(item => item.json);\n\nconst results = [];\n\nfor (const lead of leads) {\n  // Stop if the setup is broken, so nothing gets sent\n  const settings = settingsRows.find(s => s.tag === lead.tag);\n  if (!settings) throw new Error('No settings row for tag ' + lead.tag);\n\n  // What to do with this lead:\n  // \"send\"    = approved by you, or written on a tag that sends automatically\n  // \"preview\" = written on a tag that needs your approval first\n  const isApproved = lead.status === 'approved';\n  const isAutomatic = settings.automaticEmail === true;\n  const action = (isApproved || isAutomatic) ? 'send' : 'preview';\n\n  const isSpanish = lead.language === 'Spanish';\n\n  // The CV in the language of the email\n  const cvUrl = String((isSpanish ? settings.cvUrlSpanish : settings.cvUrlEnglish) || '').trim();\n  if (!cvUrl) throw new Error('No CV link for tag ' + lead.tag + ' in ' + lead.language);\n\n  // Never continue without a subject, a body and a verified address\n  if (!lead.emailSubject || !lead.emailBody) throw new Error('No email text for ' + lead.companyName);\n  if (!lead.emailVerified || !lead.contactEmail) throw new Error('No verified address for ' + lead.companyName);\n\n  // The explanation block is optional: some tags have one, others do not\n  const explanation = String(\n    (isSpanish ? settings.explanationSpanish : settings.explanationEnglish) || ''\n  ).trim();\n\n  // Fixed closing lines, always the same, in the language of the email\n  const cvLine = isSpanish ? 'Adjunto mi CV.' : 'My CV is attached.';\n  const signOff = isSpanish ? 'Un saludo,\\nMiguel Hervás' : 'Best regards,\\nMiguel Hervás';\n\n  // The full email as the company will see it:\n  // the written body, the explanation if there is one, then the CV line and the sign-off\n  const parts = [String(lead.emailBody).trim()];\n  if (explanation !== '') parts.push(explanation);\n  parts.push(cvLine);\n  parts.push(signOff);\n  const fullBody = parts.join('\\n\\n');\n\n  let sendTo, subject, body;\n\n  if (action === 'preview') {\n    // The preview always goes to you, with instructions on top and the real email below\n    sendTo = MY_ADDRESS;\n    subject = 'APPROVAL NEEDED: ' + lead.companyName + ' (' + lead.contactEmail + ')';\n    body =\n      'Reply \"yes\" to send this email to ' + lead.contactEmail + ', or \"no\" to reject it.\\n\\n' +\n      'Subject: ' + lead.emailSubject + '\\n\\n' +\n      '----------\\n\\n' +\n      fullBody;\n  } else if (TEST_MODE) {\n    // Test mode: the real email comes to you, and the subject shows where it would have gone\n    sendTo = MY_ADDRESS;\n    subject = 'TEST for ' + lead.contactEmail + ': ' + lead.emailSubject;\n    body = fullBody;\n  } else {\n    // The real email to the company\n    sendTo = lead.contactEmail;\n    subject = lead.emailSubject;\n    body = fullBody;\n  }\n\n  results.push({\n    json: {\n      domain: lead.domain,\n      action: action,\n      sendTo: sendTo,\n      subject: subject,\n      body: body,\n      cvUrl: cvUrl,\n      isTest: TEST_MODE\n    }\n  });\n}\n\nreturn results;"
+        "jsCode": "// TEST MODE: emails meant for companies go to MY_ADDRESS instead.\n// Change TEST_MODE to false only after the end-to-end test is good.\nconst TEST_MODE = false;\n\n// Your own address: it receives the approval previews, and every email in test mode\nconst MY_ADDRESS = 'YOUR_EMAIL_ADDRESS';\n\nconst leads = $('Get Leads To Send').all().map(item => item.json);\nconst settingsRows = $('Get Settings For Sending').all().map(item => item.json);\n\nconst results = [];\n\nfor (const lead of leads) {\n  // Stop if the setup is broken, so nothing gets sent\n  const settings = settingsRows.find(s => s.tag === lead.tag);\n  if (!settings) throw new Error('No settings row for tag ' + lead.tag);\n\n  // What to do with this lead:\n  // \"send\"    = approved by you, or written on a tag that sends automatically\n  // \"preview\" = written on a tag that needs your approval first\n  const isApproved = lead.status === 'approved';\n  const isAutomatic = settings.automaticEmail === true;\n  const action = (isApproved || isAutomatic) ? 'send' : 'preview';\n\n  const isSpanish = lead.language === 'Spanish';\n\n  // The CV in the language of the email\n  const cvUrl = String((isSpanish ? settings.cvUrlSpanish : settings.cvUrlEnglish) || '').trim();\n  if (!cvUrl) throw new Error('No CV link for tag ' + lead.tag + ' in ' + lead.language);\n\n  // Never continue without a subject, a body and a verified address\n  if (!lead.emailSubject || !lead.emailBody) throw new Error('No email text for ' + lead.companyName);\n  if (!lead.emailVerified || !lead.contactEmail) throw new Error('No verified address for ' + lead.companyName);\n\n  // The explanation block is optional: some tags have one, others do not\n  const explanation = String(\n    (isSpanish ? settings.explanationSpanish : settings.explanationEnglish) || ''\n  ).trim();\n\n  // Fixed closing lines, always the same, in the language of the email\n  const cvLine = isSpanish ? 'Adjunto mi CV.' : 'My CV is attached.';\n  const signOff = isSpanish ? 'Un saludo,\\nMiguel Hervás' : 'Best regards,\\nMiguel Hervás';\n\n  // The full email as the company will see it:\n  // the written body, the explanation if there is one, then the CV line and the sign-off\n  const parts = [String(lead.emailBody).trim()];\n  if (explanation !== '') parts.push(explanation);\n  parts.push(cvLine);\n  parts.push(signOff);\n  const fullBody = parts.join('\\n\\n');\n\n  let sendTo, subject, body;\n\n  if (action === 'preview') {\n    // The preview always goes to you, with instructions on top and the real email below\n    sendTo = MY_ADDRESS;\n    subject = 'APPROVAL NEEDED: ' + lead.companyName + ' (' + lead.contactEmail + ')';\n    body =\n      'Reply \"yes\" to send this email to ' + lead.contactEmail + ', or \"no\" to reject it.\\n\\n' +\n      'Subject: ' + lead.emailSubject + '\\n\\n' +\n      '----------\\n\\n' +\n      fullBody;\n  } else if (TEST_MODE) {\n    // Test mode: the real email comes to you, and the subject shows where it would have gone\n    sendTo = MY_ADDRESS;\n    subject = 'TEST for ' + lead.contactEmail + ': ' + lead.emailSubject;\n    body = fullBody;\n  } else {\n    // The real email to the company\n    sendTo = lead.contactEmail;\n    subject = lead.emailSubject;\n    body = fullBody;\n  }\n\n  results.push({\n    json: {\n      domain: lead.domain,\n      action: action,\n      sendTo: sendTo,\n      subject: subject,\n      body: body,\n      cvUrl: cvUrl,\n      isTest: TEST_MODE\n    }\n  });\n}\n\nreturn results;"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -544,10 +536,9 @@
         "operation": "update",
         "dataTableId": {
           "__rl": true,
-          "value": "LczFRLIS4rxozb6s",
+          "value": "",
           "mode": "list",
-          "cachedResultName": "AI Job Hunter Leads",
-          "cachedResultUrl": "/projects/ZiRZk4hHlqiD6MtC/datatables/LczFRLIS4rxozb6s"
+          "cachedResultName": "AI Job Hunter Leads"
         },
         "filters": {
           "conditions": [
@@ -817,10 +808,9 @@
         "operation": "get",
         "dataTableId": {
           "__rl": true,
-          "value": "LczFRLIS4rxozb6s",
+          "value": "",
           "mode": "list",
-          "cachedResultName": "AI Job Hunter Leads",
-          "cachedResultUrl": "/projects/ZiRZk4hHlqiD6MtC/datatables/LczFRLIS4rxozb6s"
+          "cachedResultName": "AI Job Hunter Leads"
         },
         "filters": {
           "conditions": [
@@ -834,8 +824,7 @@
             }
           ]
         },
-        "returnAll": true,
-        "matchType": "anyCondition"
+        "returnAll": true
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
@@ -893,10 +882,8 @@
       ],
       "id": "630de0e5-9228-46c8-b513-4e27dea9c86c",
       "name": "Send Email",
-      "webhookId": "ab5a54f8-c5fa-4f53-843a-82c077b1fe4f",
       "credentials": {
         "gmailOAuth2": {
-          "id": "rAIetPAij5dLLs5q",
           "name": "Gmail account"
         }
       },
@@ -907,10 +894,9 @@
         "operation": "update",
         "dataTableId": {
           "__rl": true,
-          "value": "LczFRLIS4rxozb6s",
+          "value": "",
           "mode": "list",
-          "cachedResultName": "AI Job Hunter Leads",
-          "cachedResultUrl": "/projects/ZiRZk4hHlqiD6MtC/datatables/LczFRLIS4rxozb6s"
+          "cachedResultName": "AI Job Hunter Leads"
         },
         "filters": {
           "conditions": [
@@ -1178,10 +1164,9 @@
         "operation": "update",
         "dataTableId": {
           "__rl": true,
-          "value": "LczFRLIS4rxozb6s",
+          "value": "",
           "mode": "list",
-          "cachedResultName": "AI Job Hunter Leads",
-          "cachedResultUrl": "/projects/ZiRZk4hHlqiD6MtC/datatables/LczFRLIS4rxozb6s"
+          "cachedResultName": "AI Job Hunter Leads"
         },
         "filters": {
           "conditions": [
@@ -1534,9 +1519,27 @@
       ],
       "id": "8663d029-c448-4fd7-8dc3-fce487cc6f23",
       "name": "Explain Test Mode"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        400
+      ],
+      "id": "bbca6477-afa3-4615-9ddf-dd2ce0b2107c",
+      "name": "Schedule Trigger"
     }
   ],
-  "pinData": {},
   "connections": {
     "Start Manually": {
       "main": [
@@ -1724,22 +1727,34 @@
           }
         ]
       ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Active Settings",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Ready Leads",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Leads To Send",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "timeSavedMode": "fixed",
     "callerPolicy": "workflowsFromSameOwner",
-    "availableInMCP": false
-  },
-  "versionId": "8cf61755-67fa-48eb-879e-850a4393f86c",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "7309fc11f41039fe82326d2200bc156721679faad636d5c3bfdc12d5fa9b3b33"
-  },
-  "nodeGroups": [],
-  "id": "9a93hClic2b97LVA",
-  "tags": []
+    "availableInMCP": true
+  }
 }

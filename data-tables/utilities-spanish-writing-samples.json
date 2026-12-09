@@ -1,0 +1,9 @@
+{
+  "name": "Utilities Spanish Writing Samples",
+  "columns": [
+    {
+      "name": "samples",
+      "type": "string"
+    }
+  ]
+}
