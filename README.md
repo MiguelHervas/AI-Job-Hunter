@@ -76,7 +76,7 @@ stateDiagram-v2
 - **Web content is data.** Every prompt tells the model to ignore instructions found inside web pages.
 - **Safe downloads.** Verify Address only fetches normal public pages: no internal or numeric addresses, no hidden user names in the address, and no redirects.
 - **A human approves.** With `automaticEmail` set to `false`, nothing is sent to a company until I reply "yes" to its preview. Replies are only accepted from my own address, inside the thread the workflow started, and only for a lead still waiting for approval.
-- **Test mode.** In Outreach, `TEST_MODE = true` sends every email to your own address and marks the lead `test sent` instead of `sent`. It is on in this repository.
+- **Test mode.** In Outreach, `TEST_MODE = true` sends every email to your own address and marks the lead `test sent` instead of `sent`. The exported file has it set to `false`: set it to `true` before the first run.
 - **One contact per company.** Companies are deduplicated by domain against everything already in the table, including rejected and sent ones.
 - **Daily quota.** Research stops when the quota is filled by emails that are sent, written or waiting for approval, so it never pays to research leads it will not contact.
 - **A failed send is retried, not repeated.** Successful sends are marked one by one, so a failure halfway never causes a second email to the same company.
@@ -86,7 +86,7 @@ stateDiagram-v2
 
 You need a self-hosted or cloud n8n with Data Tables, an OpenAI credential (`openAiApi`) and a Gmail credential (`gmailOAuth2`).
 
-1. **Create five Data Tables** (column definitions in `data-tables/`) and import the example files from `tables/`:
+1. **Create five Data Tables** (column names and types in `data-tables/`) and import the example files from `tables/`:
    - **Settings**: `settings.example.csv`. One row per kind of search ("tag").
    - **Leads**: `leads.template.csv` has the columns. It starts empty.
    - **Experience**: `experience.example.csv`. Replace it with your own experience. The writer may only say what is in this table.
@@ -104,7 +104,7 @@ You need a self-hosted or cloud n8n with Data Tables, an OpenAI credential (`ope
    - Utility - Notify Error → **Send Failure Email** → Send To
 5. **Fill in Settings**: your discovery prompt (with `{sector}` and `{region}`), your sector and region lists, links to your CV in each language, your goal, and the optional explanation text added to every email.
 6. **Publish Approvals**, so it can read your replies.
-7. **Test**: run Discovery, then Outreach, with `TEST_MODE = true` and `automaticEmail` set to `false`. Approve a few previews and run Outreach again.
+7. **Test**: run Discovery, then Outreach, after setting `TEST_MODE = true` and `automaticEmail` set to `false`. Approve a few previews and run Outreach again.
 8. **Go live**: set `TEST_MODE = false`, then add a Schedule Trigger to Discovery and to Outreach and publish them.
 
 ## Models
@@ -125,7 +125,7 @@ Most of the cost is web search, not the models. A daily run of a few emails cost
 
 ## See also
 
-The page about this project on my portfolio is written and kept up to date by another automation of mine, [Living Portfolio](https://github.com/Prolegomeno/living-portfolio).
+The page about this project on my portfolio is written and kept up to date by another automation of mine, [Living Portfolio](https://github.com/MiguelHervas/living-portfolio).
 
 ## License
 

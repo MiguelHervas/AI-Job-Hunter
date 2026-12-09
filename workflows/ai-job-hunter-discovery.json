@@ -848,7 +848,7 @@
     },
     {
       "parameters": {
-        "content": "## Discovery\nFinds new companies that could use an automation engineer, and rates them.\n\n1. Picks a random sector and region from the Settings table and asks a search model for companies.\n2. Filters them with plain rules: a real company website, not a job board or social network, a language the writer knows.\n3. Skips every company already in the Leads table, so nobody is contacted twice.\n4. Saves the new leads, then rates every unrated lead as High, Medium, Low or Reject.\n\nA rating that fails is simply retried on the next run.\n\nGitHub: https://github.com/Prolegomeno/AI-Job-Hunter",
+        "content": "## Discovery\nFinds new companies that could use an automation engineer, and rates them.\n\n1. Picks a random sector and region from the Settings table and asks a search model for companies.\n2. Filters them with plain rules: a real company website, not a job board or social network, a language the writer knows.\n3. Skips every company already in the Leads table, so nobody is contacted twice.\n4. Saves the new leads, then rates every unrated lead as High, Medium, Low or Reject.\n\nA rating that fails is simply retried on the next run.\n\nGitHub: https://github.com/MiguelHervas/AI-Job-Hunter",
         "height": 288,
         "width": 784,
         "color": 5
