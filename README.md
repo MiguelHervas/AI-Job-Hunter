@@ -1,4 +1,4 @@
-# AI Job Hunter
+# ![AI Job Hunter](docs/header.webp)
 
 An n8n automation that finds companies that could use an automation engineer, researches them, writes each one a short personal email, and sends it only after I approve it.
 
@@ -127,6 +127,10 @@ Most of the cost is web search, not the models. A daily run of a few emails cost
 
 The page about this project on my portfolio is written and kept up to date by another automation of mine, [Living Portfolio](https://github.com/MiguelHervas/living-portfolio).
 
-## License
+## About
+
+Built by [Miguel Hervás](https://github.com/MiguelHervas). The longer story, with a diagram, is [on my website](https://miguelhervas.es/automations/ai-job-hunter-outreach/).
+
+## Licence
 
 MIT. See [LICENSE](LICENSE).
