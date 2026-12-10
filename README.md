@@ -129,7 +129,7 @@ The page about this project on my portfolio is written and kept up to date by an
 
 ## About
 
-Built by [Miguel Hervás](https://github.com/MiguelHervas). The longer story, with a diagram, is [on my website](https://miguelhervas.es/automations/ai-job-hunter-outreach/).
+Built by [Miguel Hervás](https://github.com/MiguelHervas). The longer story, with a diagram, is [on my website](https://miguelhervas.es/automations/ai-job-hunter/).
 
 ## Licence
 
