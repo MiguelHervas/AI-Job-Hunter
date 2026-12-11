@@ -46,7 +46,7 @@ flowchart LR
 | `workflows/ai-job-hunter-verify-address.json` | Verify Address | Downloads the cited page and checks the address is on it. |
 | `workflows/ai-job-hunter-writer.json` | Writer | Writes and checks the email. |
 | `workflows/ai-job-hunter-approvals.json` | Approvals | Reads my "yes" / "no" replies and updates the lead. |
-| `workflows/utility-notify-error.json` | Utility - Notify Error | Error workflow: emails me when any workflow above fails. |
+| `workflows/utility-notify-error.json` | Utility - Notify Error | Error workflow: tells me by email and Telegram when any workflow above fails. |
 
 ## How a lead moves
 
@@ -84,16 +84,17 @@ stateDiagram-v2
 
 ## Setup
 
-You need a self-hosted or cloud n8n with Data Tables, an OpenAI credential (`openAiApi`) and a Gmail credential (`gmailOAuth2`).
+You need a self-hosted or cloud n8n with Data Tables, an OpenAI credential (`openAiApi`) a Gmail credential (`gmailOAuth2`) and, for failure alerts, a Telegram bot credential (`telegramApi`).
 
-1. **Create five Data Tables** (column names and types in `data-tables/`) and import the example files from `tables/`:
+1. **Create six Data Tables** (column names and types in `data-tables/`) and import the example files from `tables/`:
    - **Settings**: `settings.example.csv`. One row per kind of search ("tag").
    - **Leads**: `leads.template.csv` has the columns. It starts empty.
    - **Experience**: `experience.example.csv`. Replace it with your own experience. The writer may only say what is in this table.
+   - **TelegramIds**: one row with `name` = `telegram_Id` and `value` = your Telegram chat id.
    - **English Writing Samples** and **Spanish Writing Samples**: a few paragraphs you wrote yourself, so the emails sound like you.
 2. **Import the ten workflows** from `workflows/`.
 3. **Reconnect everything.** After import, open each workflow and:
-   - select your OpenAI and Gmail credentials,
+   - select your OpenAI, Gmail and Telegram credentials,
    - select your tables in every Data Table node,
    - select the right sub-workflow in every Execute Workflow node (identifiers change on import),
    - set **Utility - Notify Error** as the error workflow of the others, and set the timezone in the workflow settings.
